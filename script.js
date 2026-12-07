@@ -103,11 +103,6 @@ addEventListener('mousemove',move);addEventListener('touchmove',move,{passive:tr
  requestAnimationFrame(draw);
 })();
 
-// ===== Layar pembuka: selalu masuk ke halaman utama =====
+// ===== Selalu mulai dari halaman utama =====
 history.replaceState(null,'',location.pathname);
-const boot=$('#boot'),log=$('#bootlog'),enter=$('#enter');
-const lines=['$ ping muhamad-dwi-nurcahyo.vercel.app','Reply: bytes=32 time<1ms TTL=64','Reply: bytes=32 time<1ms TTL=64','Koneksi stabil. Selamat datang.'];
-let li=0;(function nx(){log.textContent=lines.slice(0,++li).join('\n');if(li<lines.length)setTimeout(nx,reduce?0:550);else{enter.hidden=false;enter.focus()}})();
-function go(){boot.classList.add('out');setTimeout(()=>boot.remove(),500);location.hash='#home';show()}
-enter.onclick=go;
 show();
