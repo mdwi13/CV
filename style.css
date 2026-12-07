@@ -117,3 +117,14 @@ main>section:not(.hero){min-height:calc(100svh - 90px);padding-top:110px}
 #pdlg::backdrop{background:rgba(0,0,0,.7)}#pdlg p{margin:10px 0;color:var(--mute)}#pdlg small{color:var(--blue)}
 #pdlg .x{position:absolute;right:10px;top:6px;background:none;border:0;color:var(--text);font-size:1.8rem;cursor:pointer;width:44px;height:44px}
 @media(max-width:760px){.sub{margin-left:0}.stats li{flex:1;min-width:80px;padding:10px 12px}}
+
+/* ===== Kartu jelajah di beranda ===== */
+.explore{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.explore a{position:relative;display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:var(--r);background:rgba(26,39,51,.85);border:1px solid var(--line);text-decoration:none;color:var(--text);overflow:hidden;transition:transform .2s,border-color .2s,background .2s}
+.explore a::after{content:"›";position:absolute;right:14px;top:12px;font-size:1.6rem;color:var(--cable);opacity:0;transform:translateX(-8px);transition:.2s}
+.explore a:hover,.explore a:focus-visible{transform:translateY(-4px);border-color:var(--cable);background:#223142}
+.explore a:hover::after{opacity:1;transform:none}
+.explore span{font-size:1.5rem}
+.explore b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem}
+.explore small{color:var(--mute);font-size:.82rem;line-height:1.4}
+.hero-inner .explore a{border-bottom:1px solid var(--line)}
