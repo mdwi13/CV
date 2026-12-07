@@ -23,8 +23,8 @@ const roles=['belajar jaringan telekomunikasi','merakit proyek IoT','menyambung 
 
 // ===== Render skill & sertifikat =====
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-$('#skillgrid').innerHTML=skills.map(s=>`<li data-t="${s.t}"><b>${s.n}</b><div class="bar" role="img" aria-label="Tingkat ${s.l}%"><i style="width:${s.l}%"></i></div></li>`).join('');
-$('#certs').innerHTML=certs.map(c=>`<li data-y="${c[1]}"><b>${c[0]}</b><small>${c[1]}</small></li>`).join('');
+$('#skillgrid').innerHTML=skills.map(s=>`<li data-t="${s.t}"><b>${s.n}</b><div class="bar" role="img" aria-label="Tingkat ${s.l}%"><i data-w="${s.l}" style="width:0"></i></div></li>`).join('');
+$('#certs').innerHTML=certs.map(c=>`<li data-y="${c[1]}"><span class="ico">🎓</span><b>${c[0]}</b><small>Tahun ${c[1]}</small></li>`).join('');
 function filter(btns,items,attr,key){
  btns.forEach(b=>b.onclick=()=>{
   btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -33,6 +33,18 @@ function filter(btns,items,attr,key){
 }
 filter($$('[data-f]'),$$('#skillgrid li'),'t','f');
 filter($$('[data-c]'),$$('#certs li'),'y','c');
+
+const projects=[
+ ['🤖','Bot Telegram Input Data','Bot untuk mempermudah input data selama magang di PT Telkom Indonesia. [ISI: cara kerja dan hasilnya]','Telegram Bot · Python'],
+ ['🗑️','Smart Trash Bin','Tempat sampah pintar berbasis IoT. [ISI: sensor dan cara kerjanya]','IoT · Sensor'],
+ ['🔐','Brankas Pintar','Brankas dengan kontrol elektronik berbasis IoT. [ISI: komponen dan fiturnya]','IoT · Mikrokontroler'],
+ ['🔦','Instalasi Fiber Optik & ODC','Membantu instalasi kabel fiber optik dan pembuatan slag support serta kerangka ODC saat magang SMK.','Fiber Optik · Lapangan']
+];
+$('#projgrid').innerHTML=projects.map((p,i)=>`<button class="card pc" data-i="${i}"><span class="ico">${p[0]}</span><h3>${p[1]}</h3><small>${p[3]}</small><em>Lihat rincian</em></button>`).join('');
+const dlg=$('#pdlg');
+$$('.pc').forEach(b=>b.onclick=()=>{const p=projects[b.dataset.i];$('#pi').textContent=p[0];$('#pt').textContent=p[1];$('#pd').textContent=p[2];$('#ps').textContent=p[3];dlg.showModal()});
+dlg.querySelector('.x').onclick=()=>dlg.close();
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 
 // ===== Efek mengetik =====
 let ri=0,ci=0,del=false;const el=$('#typed');
@@ -51,12 +63,16 @@ burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('a
 $$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
 // ===== Navigasi antar halaman (tanpa scroll) =====
 const pages=$$('main > section'),ids=pages.map(p=>p.id);
+function count(){$$('.stats b').forEach(b=>{const n=+b.dataset.n;let c=0;clearInterval(b.t);b.t=setInterval(()=>{c++;b.textContent=c;if(c>=n)clearInterval(b.t)},reduce?0:90)})}
+let first=true;
 function show(){
- let id=location.hash.slice(1);if(!ids.includes(id))id='home';
+ let id=first?'home':location.hash.slice(1);first=false;if(!ids.includes(id))id='home';
  pages.forEach(p=>p.classList.toggle('active',p.id===id));
  $$('#menu a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
  window.scrollTo(0,0);
- if(id==='home')size();
+ if(id==='home'){size();count()}
+ if(id==='skills')setTimeout(()=>$$('.bar i[data-w]').forEach(i=>i.style.width=i.dataset.w+'%'),60);
+ else $$('.bar i[data-w]').forEach(i=>i.style.width=0);
 }
 addEventListener('hashchange',show);
 
@@ -87,4 +103,11 @@ addEventListener('mousemove',move);addEventListener('touchmove',move,{passive:tr
  requestAnimationFrame(draw);
 })();
 
-show(); // jalankan setelah semua siap
+// ===== Layar pembuka: selalu masuk ke halaman utama =====
+history.replaceState(null,'',location.pathname);
+const boot=$('#boot'),log=$('#bootlog'),enter=$('#enter');
+const lines=['$ ping muhamad-dwi-nurcahyo.vercel.app','Reply: bytes=32 time<1ms TTL=64','Reply: bytes=32 time<1ms TTL=64','Koneksi stabil. Selamat datang.'];
+let li=0;(function nx(){log.textContent=lines.slice(0,++li).join('\n');if(li<lines.length)setTimeout(nx,reduce?0:550);else{enter.hidden=false;enter.focus()}})();
+function go(){boot.classList.add('out');setTimeout(()=>boot.remove(),500);location.hash='#home';show()}
+enter.onclick=go;
+show();

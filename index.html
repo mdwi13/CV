@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="boot" role="dialog" aria-label="Layar pembuka">
+  <div class="term"><pre id="bootlog" aria-live="polite"></pre>
+  <button class="btn primary" id="enter" hidden>Masuk ke halaman utama</button></div>
+</div>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="nav">
   <a class="logo" href="#home">MDN</a>
@@ -29,34 +33,50 @@
       <img src="foto.jpg" alt="Foto Muhamad Dwi Nurcahyo" onerror="this.remove()">
       <span>MDN</span>
     </div>
-    <p class="status"><i></i> Mahasiswa semester 7 · Tegal, Jawa Tengah</p>
+    <p class="status"><i></i> Terbuka untuk magang &amp; kolaborasi · Tegal, Jawa Tengah</p>
     <h1>Muhamad Dwi Nurcahyo</h1>
     <p class="role">Saya <span id="typed"></span><b class="cursor">|</b></p>
     <p class="lead">Mahasiswa D4 Teknik Telekomunikasi Politeknik Negeri Semarang yang suka mengurai jaringan: dari kabel fiber optik sampai perangkat IoT.</p>
     <div class="cta"><a class="btn primary" href="#projects">Lihat proyek</a><a class="btn" href="#contact">Hubungi saya</a></div>
-    <p class="hint">Gerakkan kursor atau sentuh layar untuk menyalakan jaringan di latar.</p>
+    <ul class="stats">
+      <li><b data-n="7">0</b><span>Semester</span></li>
+      <li><b data-n="8">0</b><span>Sertifikat</span></li>
+      <li><b data-n="4">0</b><span>Proyek</span></li>
+      <li><b data-n="4">0</b><span>Pengalaman</span></li>
+    </ul>
+    <div class="explore">
+      <a href="#about">Tentang saya</a><a href="#skills">Skill</a><a href="#experience">Pengalaman</a><a href="#certificates">Sertifikat</a>
+    </div>
   </div>
 </section>
 
 <section id="about">
   <h2>Tentang saya</h2>
+  <p class="sub">Siapa saya dan ke mana saya ingin melangkah.</p>
   <div class="grid2">
     <p>Saya lulusan SMKN 1 Adiwerna jurusan Teknik Komputer dan Jaringan, dan sekarang berkuliah di Politeknik Negeri Semarang. Saya memahami dasar konfigurasi jaringan, cepat belajar, dan disiplin waktu.</p>
     <p>Tujuan karier saya adalah berkontribusi dan meningkatkan kinerja di bidang jaringan telekomunikasi, dengan fokus pada konfigurasi perangkat, infrastruktur fiber optik, dan otomasi sederhana berbasis IoT.</p>
+  </div>
+  <div class="cards focus">
+    <article class="card"><span class="ico">📡</span><h3>Jaringan</h3><p>Konfigurasi router, switch, access point, Mikrotik, dan Cisco.</p></article>
+    <article class="card"><span class="ico">🔦</span><h3>Fiber optik</h3><p>Pengalaman membantu instalasi kabel fiber dan kerangka ODC.</p></article>
+    <article class="card"><span class="ico">🤖</span><h3>IoT &amp; otomasi</h3><p>Merakit Smart Trash Bin, Brankas Pintar, dan bot Telegram.</p></article>
   </div>
   <ul class="traits"><li>Cepat belajar</li><li>Disiplin waktu</li><li>Suka troubleshooting</li><li>Siap berkontribusi</li></ul>
 </section>
 
 <section id="education">
   <h2>Pendidikan</h2>
+  <p class="sub">Dari jurusan jaringan di SMK sampai telekomunikasi di Polines.</p>
   <ol class="timeline">
-    <li><time>2023 – sekarang</time><h3>Politeknik Negeri Semarang</h3><p>D4 Teknik Telekomunikasi, semester 7.</p></li>
+    <li><time>2023 – sekarang</time><h3>Politeknik Negeri Semarang</h3><p>D4 Teknik Telekomunikasi, semester 7.</p><div class="bar"><i style="width:87%"></i></div><small>Perjalanan studi: semester 7 dari 8</small></li>
     <li><time>2020 – 2023</time><h3>SMKN 1 Adiwerna</h3><p>Jurusan Teknik Komputer dan Jaringan.</p></li>
   </ol>
 </section>
 
 <section id="skills">
   <h2>Skill</h2>
+  <p class="sub">Klik filter untuk melihat per kategori. Batang menunjukkan tingkat penguasaan.</p>
   <div class="chips" role="group" aria-label="Filter skill">
     <button class="chip on" data-f="all">Semua</button><button class="chip" data-f="net">Jaringan</button>
     <button class="chip" data-f="tool">Perangkat lunak</button><button class="chip" data-f="soft">Nonteknis</button>
@@ -66,29 +86,29 @@
 
 <section id="experience">
   <h2>Pengalaman</h2>
-  <ol class="timeline">
-    <li><time>Feb – Jul 2026</time><h3>Magang Kuliah, PT Telkom Indonesia Tbk</h3>
-      <ul><li>Membuat bot Telegram untuk mempermudah input data.</li><li>Membantu kunjungan (visit) dan acara kantor PT Telkom Indonesia.</li></ul></li>
-    <li><time>Oktober 2024</time><h3>Proyek Kampanye Digital (tugas kuliah / freelance)</h3>
-      <ul><li>Membuat proyek IoT: Smart Trash Bin dan Brankas Pintar.</li></ul></li>
-    <li><time>Januari 2024</time><h3>Panitia Expo Campus</h3><ul><li>Ikut serta dalam kegiatan kepanitiaan Expo Campus.</li></ul></li>
-    <li><time>Jul – Des 2022</time><h3>Magang SMK, PT Komunika Utama Perkasa</h3>
-      <ul><li>Membantu instalasi kabel fiber optik.</li><li>Membantu pembuatan slag support dan kerangka ODC.</li></ul></li>
-  </ol>
+  <p class="sub">Klik tiap kartu untuk membuka atau menutup rinciannya.</p>
+  <div class="xps">
+    <details class="xp" open><summary><time>Feb – Jul 2026</time><h3>Magang Kuliah · PT Telkom Indonesia Tbk</h3><em>Magang</em></summary>
+      <ul><li>Membuat bot Telegram untuk mempermudah input data.</li><li>Membantu kunjungan (visit) dan acara kantor PT Telkom Indonesia.</li></ul></details>
+    <details class="xp"><summary><time>Oktober 2024</time><h3>Proyek Kampanye Digital</h3><em>Tugas kuliah / freelance</em></summary>
+      <ul><li>Membuat proyek IoT: Smart Trash Bin dan Brankas Pintar.</li><li>Berjualan akun game online di toko online Itemku.</li></ul></details>
+    <details class="xp"><summary><time>Januari 2024</time><h3>Panitia Expo Campus</h3><em>Organisasi</em></summary>
+      <ul><li>Ikut serta dalam kegiatan kepanitiaan Expo Campus.</li></ul></details>
+    <details class="xp"><summary><time>Jul – Des 2022</time><h3>Magang SMK · PT Komunika Utama Perkasa</h3><em>Magang</em></summary>
+      <ul><li>Membantu instalasi kabel fiber optik.</li><li>Membantu pembuatan slag support dan kerangka ODC.</li></ul></details>
+  </div>
 </section>
 
 <section id="projects">
   <h2>Proyek</h2>
-  <div class="cards">
-    <article class="card"><h3>Bot Telegram Input Data</h3><p>Bot untuk mempermudah input data selama magang di PT Telkom Indonesia.</p><small>Telegram Bot · Python</small></article>
-    <article class="card"><h3>Smart Trash Bin</h3><p>Tempat sampah pintar berbasis IoT.</p><small>IoT · Sensor</small></article>
-    <article class="card"><h3>Brankas Pintar</h3><p>Brankas dengan kontrol elektronik berbasis IoT.</p><small>IoT · Mikrokontroler</small></article>
-    <article class="card"><h3>Instalasi Fiber Optik &amp; ODC</h3><p>Membantu instalasi kabel fiber optik dan pembuatan kerangka ODC saat magang SMK.</p><small>Fiber Optik · Lapangan</small></article>
-  </div>
+  <p class="sub">Klik kartu untuk melihat rincian proyek.</p>
+  <div class="cards" id="projgrid"></div>
+  <dialog id="pdlg"><button class="x" aria-label="Tutup">×</button><span class="ico" id="pi"></span><h3 id="pt"></h3><p id="pd"></p><small id="ps"></small></dialog>
 </section>
 
 <section id="certificates">
   <h2>Sertifikat</h2>
+  <p class="sub">Pelatihan dan kompetensi yang sudah saya selesaikan.</p>
   <div class="chips" role="group" aria-label="Filter sertifikat">
     <button class="chip on" data-c="all">Semua</button><button class="chip" data-c="2024">2024</button>
     <button class="chip" data-c="2025">2025</button><button class="chip" data-c="2026">2026</button>
@@ -98,16 +118,16 @@
 
 <section id="contact">
   <h2>Kontak</h2>
-  <p>Terbuka untuk magang, kolaborasi, dan diskusi seputar jaringan.</p>
+  <p class="sub">Terbuka untuk magang, kolaborasi, dan diskusi seputar jaringan.</p>
   <div class="cta">
     <a class="btn primary" href="mailto:muhamaddwinurcahyo@gmail.com">muhamaddwinurcahyo@gmail.com</a>
     <button class="btn" id="copy">Salin email</button>
-    <a class="btn" href="https://www.linkedin.com/in/muhamad-dwi-nurcahyo-060730369/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="ttps://github.com/mdwi13" target="_blank" rel="noopener">GitHub</a>
   </div>
   <p class="loc">Domisili: Tegal, Jawa Tengah</p>
+  <!-- ISI SENDIRI: tambahkan link LinkedIn / GitHub kamu di sini
+  <a class="btn" href="https://www.linkedin.com/in/USERNAME">LinkedIn</a>
+  <a class="btn" href="https://github.com/USERNAME">GitHub</a> -->
 </section>
-  
 </main>
 <footer>© 2026 Muhamad Dwi Nurcahyo. Dibuat dengan Vibe Coding (AI-assisted).</footer>
 <div class="toast" id="toast" role="status"></div>
