@@ -35,9 +35,9 @@ filter($$('[data-f]'),$$('#skillgrid li'),'t','f');
 filter($$('[data-c]'),$$('#certs li'),'y','c');
 
 const projects=[
- ['🤖','Bot Telegram Input Data','Bot untuk mempermudah input data selama magang di PT Telkom Indonesia. [ISI: cara kerja dan hasilnya]','Telegram Bot · Python'],
- ['🗑️','Smart Trash Bin','Tempat sampah pintar berbasis IoT. [ISI: sensor dan cara kerjanya]','IoT · Sensor'],
- ['🔐','Brankas Pintar','Brankas dengan kontrol elektronik berbasis IoT. [ISI: komponen dan fiturnya]','IoT · Mikrokontroler'],
+ ['🤖','Bot Telegram Input Data','Bot untuk mempermudah input data selama magang di PT Telkom Indonesia. Berkerja dengan cara mengambil data CSV dan XLXS lalu di ubah ke format pesan Telegram yang singkat','Telegram Bot · Python'],
+ ['🗑️','Smart Trash Bin','Tempat sampah pintar berbasis IoT. Menggunakan ESP 32 dan sensor Proximity','IoT · Sensor'],
+ ['🔐','Brankas Pintar','Brankas dengan kontrol elektronik berbasis IoT. Menggunakan Arduino, Keypad, dan Relay','IoT · Mikrokontroler'],
  ['🔦','Instalasi Fiber Optik & ODC','Membantu instalasi kabel fiber optik dan pembuatan slag support serta kerangka ODC saat magang SMK.','Fiber Optik · Lapangan']
 ];
 $('#projgrid').innerHTML=projects.map((p,i)=>`<button class="card pc" data-i="${i}"><span class="ico">${p[0]}</span><h3>${p[1]}</h3><small>${p[3]}</small><em>Lihat rincian</em></button>`).join('');
