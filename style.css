@@ -66,3 +66,9 @@ footer{text-align:center;padding:30px 5vw;color:var(--mute);border-top:1px solid
  .grid2{grid-template-columns:1fr}section{padding:70px 5vw}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Satu halaman tampil satu per satu */
+main>section:not(.active){display:none!important}
+main>section.active{animation:pageIn .35s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
+main>section:not(.hero){min-height:calc(100svh - 90px);padding-top:110px}

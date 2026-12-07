@@ -49,8 +49,16 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const burger=$('.burger'),menu=$('#menu');
 burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
 $$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#menu a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-$$('section[id]').forEach(s=>io.observe(s));
+// ===== Navigasi antar halaman (tanpa scroll) =====
+const pages=$$('main > section'),ids=pages.map(p=>p.id);
+function show(){
+ let id=location.hash.slice(1);if(!ids.includes(id))id='home';
+ pages.forEach(p=>p.classList.toggle('active',p.id===id));
+ $$('#menu a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+ window.scrollTo(0,0);
+ if(id==='home')size();
+}
+addEventListener('hashchange',show);
 
 // ===== Salin email =====
 $('#copy').onclick=async()=>{
@@ -78,3 +86,5 @@ addEventListener('mousemove',move);addEventListener('touchmove',move,{passive:tr
  });
  requestAnimationFrame(draw);
 })();
+
+show(); // jalankan setelah semua siap
